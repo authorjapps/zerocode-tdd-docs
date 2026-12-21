@@ -1,0 +1,20 @@
+# Delay Executor
+
+## About This Feature
+Configurable delay executor that pauses test scenario execution for a specified duration in milliseconds using `util://DelayExecutor`.
+
+## Scenario This Feature Can Be Used
+- Wait for async background jobs, eventual consistency, or rate-limit windows between steps.
+- Pause scenario execution explicitly without abusing HTTP timeouts.
+- Distinguish scenario-level waits from `retry.delay`, which only controls waits between retry attempts.
+
+## Problem it Solves
+Before `DelayExecutor`, scenarios had no built-in utility step to pause execution for a fixed millisecond duration with structured status and delay reporting.
+
+```json
+{
+  "name": "wait_for_100_ms",
+  "url": "util://DelayExecutor",
+  "operation": "DELAY",
+  "request": 100
+}
